@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calibration record — Metric Risk — Market Watch</title>
+  <meta name="description" content="A transparent calibration record: are the published risk boundaries breached at the rate claimed? Educational content only.">
+  <style>
+    @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400 500;
+                 font-display: optional; src: url(fonts/dm-sans.woff2) format("woff2"); }
+    @font-face { font-family: "Fraunces"; font-style: normal; font-weight: 500;
+                 font-display: optional; src: url(fonts/fraunces.woff2) format("woff2"); }
+    @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 400;
+                 font-display: optional; src: url(fonts/dm-mono-400.woff2) format("woff2"); }
+    @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 500;
+                 font-display: optional; src: url(fonts/dm-mono-500.woff2) format("woff2"); }
+    /* Same tokens as the archive and report pages — this is the page the sale material
+       points at, so it cannot be the one page wearing a different identity. */
+    :root {
+      color-scheme: light dark;
+      --paper: #f3f1eb; --surface: #fbfaf7; --surface-strong: #e8e5dc;
+      --ink: #1a211f; --muted: #5b625d; --faint: #6f766f;
+      --line: #d5d5cd; --line-strong: #aeb5ad;
+      --accent: #b03f28;
+      --ok: #0e6047; --ok-soft: #dcece5;
+      --warn: #7d520f; --warn-soft: #f2e8cc;
+      --neutral: #565c57; --neutral-soft: #e2e4df;
+      --display: "Fraunces", Georgia, serif;
+      --body: "DM Sans", ui-sans-serif, system-ui, Segoe UI, sans-serif;
+      --mono: "DM Mono", ui-monospace, "Courier New", monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #161a18; --surface: #1d2421; --surface-strong: #26302b;
+        --ink: #edf0e9; --muted: #a5afa8; --faint: #737d76;
+        --line: #37423c; --line-strong: #59665e;
+        --accent: #f0785b;
+        --ok: #61c69f; --ok-soft: #1e3d33;
+        --warn: #e4b363; --warn-soft: #433520;
+        --neutral: #a8b0aa; --neutral-soft: #303733;
+      }
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
+           font-family: var(--body); line-height: 1.7; }
+    a { color: inherit; }
+    .site-shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between;
+              gap: 28px; min-height: 78px; border-bottom: 1px solid var(--line); }
+    .wordmark { color: var(--ink); font-family: var(--mono); font-size: .84rem;
+                font-weight: 500; letter-spacing: .13em; text-decoration: none;
+                white-space: nowrap; direction: ltr; }
+    .wordmark span { color: var(--accent); }
+    .nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 34px);
+           flex-wrap: wrap; font-size: .78rem; }
+    .nav a { color: var(--muted); text-decoration: none; }
+    .nav a:hover, .nav a:focus-visible { color: var(--accent); }
+    .nav .lang { padding: 7px 10px; border: 1px solid var(--line-strong);
+                 color: var(--ink); font-family: var(--mono); font-size: .7rem; }
+
+    .signal-strip { display: flex; align-items: center; gap: 10px; min-height: 47px;
+                    border-bottom: 1px solid var(--line); color: var(--muted);
+                    font-family: var(--mono); font-size: .67rem; }
+    .signal-strip p { margin: 0; }
+    .signal-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%;
+                  background: var(--accent); }
+    .strip-code { margin-inline-start: auto; color: var(--faint); direction: ltr;
+                  white-space: nowrap; }
+
+    .page { padding-block: clamp(40px, 6vw, 72px) 64px; }
+    h1 { margin: 0 0 .6rem; font-family: var(--display);
+         font-size: clamp(2rem, 4.4vw, 3.2rem); font-weight: 500;
+         letter-spacing: -.04em; line-height: 1; text-wrap: balance; }
+    .lede { max-width: 68ch; margin: 0 0 1rem; font-size: 1.05rem; color: var(--muted); }
+    .note { max-width: 68ch; color: var(--muted); font-size: .9rem; }
+    .meta { color: var(--faint); font-family: var(--mono); font-size: .7rem;
+            letter-spacing: .04em; margin: 1.2rem 0 0; direction: ltr; }
+
+    .symbol { margin: 3rem 0 0; }
+    .symbol h2 { margin: 0 0 1rem; padding-bottom: .5rem;
+                 border-bottom: 1px solid var(--line-strong);
+                 font-family: var(--mono); font-size: 1rem; font-weight: 500;
+                 letter-spacing: .08em; direction: ltr; }
+    .tf { color: var(--muted); font-size: .8rem; font-weight: 400; }
+
+    .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+              gap: 1px; background: var(--line); border: 1px solid var(--line); }
+    .panel { background: var(--surface); padding: 1.3rem 1.4rem; }
+    .panel.wide { grid-column: 1 / -1; }
+    .panel h3 { margin: 0 0 .8rem; color: var(--muted); font-family: var(--mono);
+                font-size: .68rem; font-weight: 500; letter-spacing: .1em;
+                text-transform: uppercase; }
+    .big { margin: .2rem 0 .6rem; font-family: var(--mono); font-size: 2.1rem;
+           font-weight: 500; letter-spacing: -.03em; direction: ltr; }
+    .big .unit { font-size: 1.1rem; }
+    .big .target { display: inline-block; margin-inline-start: .5rem; color: var(--faint);
+                   font-size: .75rem; }
+    .big-muted { margin: .2rem 0; color: var(--muted); font-family: var(--mono);
+                 font-size: 1.3rem; font-weight: 500; }
+
+    .bar { position: relative; height: 10px; background: var(--surface-strong);
+           margin: .5rem 0 .8rem; overflow: hidden; }
+    .bar .fill { position: absolute; inset-block: 0; inset-inline-start: 0; }
+    .bar .fill.ok { background: var(--ok); }
+    .bar .fill.warn { background: var(--warn); }
+    .bar .fill.muted { background: var(--neutral); }
+    .bar .mark { position: absolute; inset-block: -2px; width: 2px; background: var(--ink);
+                 opacity: .55; }
+
+    .pill { display: inline-block; padding: .2rem .65rem; font-family: var(--mono);
+            font-size: .68rem; letter-spacing: .04em; }
+    .pill.ok { background: var(--ok-soft); color: var(--ok); }
+    .pill.warn { background: var(--warn-soft); color: var(--warn); }
+    .pill.muted { background: var(--neutral-soft); color: var(--neutral); }
+    .line { margin: .35rem 0; font-size: .84rem; }
+    .line.ok { color: var(--ok); } .line.warn { color: var(--warn); }
+    .src { margin: .6rem 0 0; color: var(--faint); font-size: .76rem; }
+    .muted { color: var(--muted); }
+    .side { margin: .35rem 0; }
+    .side-label { display: inline-block; min-width: 5rem; color: var(--muted); }
+
+    table.horizons { width: 100%; border-collapse: collapse; margin: .4rem 0 .6rem;
+                     font-family: var(--mono); font-size: .8rem; }
+    table.horizons th, table.horizons td { text-align: start; padding: .45rem .5rem;
+                                           border-bottom: 1px solid var(--line); }
+    table.horizons th { color: var(--faint); font-size: .66rem; font-weight: 500;
+                        letter-spacing: .07em; text-transform: uppercase; }
+    .pass { color: var(--ok); } .fail { color: var(--warn); }
+
+    footer { padding-block: 26px 38px; border-top: 1px solid var(--line-strong);
+             color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 28px;
+                    font-size: .75rem; }
+    .footer-inner p { margin: 0; }
+    .footer-inner .mono { color: var(--faint); font-family: var(--mono); }
+
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    @media (max-width: 740px) {
+      .site-shell { width: min(100% - 30px, 1180px); }
+      .topbar { align-items: flex-start; flex-direction: column; gap: 16px;
+                padding-block: 21px; }
+      .nav { gap: 12px 20px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 9px; }
+      .signal-strip { padding-block: 10px; font-size: 11.5px; }
+      .strip-code { display: none; }
+      .panel h3, .pill, table.horizons th { font-size: 11.5px; }
+      .nav .lang { font-size: 12.5px; }
+    }
+
+  </style>
+  <!-- Cloudflare Web Analytics - cookieless, no consent banner required -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "23ffa219aca54e0b9a7b6b1bfd9d00a2"}'></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href="index-en.html">METRIC <span>RISK</span></a>
+      <nav class="nav">
+        <a href="index-en.html">Home</a>
+        <a href="calibration-en.html">Calibration record</a>
+        
+        <a href="disclaimer-en.html">Disclaimer</a>
+        <a href="docs-en.html">Documentation</a>
+        <a class="lang" href="calibration-av.html" hreflang="ar" lang="ar">العربية</a>
+      </nav>
+    </header>
+
+    <div class="signal-strip">
+      <span class="signal-dot" aria-hidden="true"></span>
+      <p>Educational content only — not a trade recommendation. Financial risk is real; manage your capital wisely.</p>
+      <span class="strip-code">PUBLIC RECORD / METRIC RISK</span>
+    </div>
+
+    <main class="page">
+    <h1>Calibration record — archived</h1>
+    <p class="note"><strong>Archived record. It was built on Alpha Vantage prices, covers EUR/USD, gold and silver, was last updated on 2026-12-02 and is no longer updated. The current record, built on ECB euro reference rates, is on <a href="calibration-en.html">the calibration record page</a>.</strong></p>
+    <p class="lede">There is no win rate here and no trading results — we do not have them at all. We publish one thing: are the risk boundaries printed in every report breached at the rate they claim? An honest model at 95% confidence is breached on ~5% of days only — no more (which would understate the risk) and no less (which would overstate the caution).</p>
+    <p class="note">Every figure below is computed by a point-in-time historical sweep, with no forward look. Where the sample is too small for a reliable judgement (minimum 20), we say so rather than guess.</p>
+    <p class="meta">Updated 2026-12-02 11:54 UTC</p>
+    <section class="symbol">
+      <h2>EURUSD <span class="tf">1D</span></h2>
+      <div class="panels">
+        <div class="panel">
+          <h3>Risk-boundary breaches (VaR 95%)</h3>
+          <p class="big">5.3<span class="unit">%</span> <span class="target">target 5%</span></p>
+          <div class="bar"><span class="fill ok" style="width:53%"></span><span class="mark" style="inset-inline-start:50%"></span></div>
+          <p><span class="pill ok">Sound calibration — the band describes the risk honestly</span></p>
+          <p class="line ok">✓ Formal Kupiec test: calibration not rejected at 95% confidence (p=0.33)</p>
+          <p class="line ok">✓ Timing (Christoffersen): breaches are dispersed — no clustering</p>
+          <p class="src">Sample: 4995 scored readings (46 live &#183; 4949 historical sweep) &#183; 265 actual breaches.</p>
+        </div>
+        <div class="panel">
+          <h3>Loss depth on breach days (ES 95%)</h3>
+          <p class="big">1.07<span class="unit">×</span> <span class="target">target 1.0&#215;</span></p>
+          <p><span class="pill ok">Realised losses match the declared ES (ratio ~1)</span></p>
+          <p class="src">Ratio = mean realised loss &#247; declared ES, over 265 breach days.</p>
+        </div>
+        <div class="panel wide">
+          <h3>Probability cone — each horizon on its own</h3>
+          <p class="src">Each edge is a one-sided 95% bound: the healthy standard is ~5% broken per side, at every horizon.</p>
+          <table class="horizons"><thead><tr><th>Horizon</th><th>Lower edge</th><th>Upper edge</th></tr></thead><tbody>
+            <tr><td>1 day</td><td><span class="pass">5.4% ✓</span></td><td><span class="pass">5.2% ✓</span></td></tr>
+            <tr><td>5 day</td><td><span class="fail">5.7% ⚠</span></td><td><span class="pass">4.9% ✓</span></td></tr>
+            <tr><td>10 day</td><td><span class="fail">5.8% ⚠</span></td><td><span class="pass">4.8% ✓</span></td></tr>
+            <tr><td>20 day</td><td><span class="fail">6.6% ⚠</span></td><td><span class="pass">4.8% ✓</span></td></tr>
+          </tbody></table>
+          <p class="src">For horizons &gt; 1 the evaluation windows overlap, so Kupiec is indicative there rather than conclusive — the rate itself stays unbiased.</p>
+        </div>
+        <div class="panel">
+          <h3>Holding rate of tested support/resistance</h3>
+          <p class="side"><span class="side-label">Supports</span> <span class="pill warn">50.7% held</span> <span class="src">(1360 of 2685 tests)</span></p>
+          <p class="side"><span class="side-label">Resistances</span> <span class="pill warn">56.7% held</span> <span class="src">(1628 of 2870 tests)</span></p>
+        </div>
+      </div>
+    </section>
+    <section class="symbol">
+      <h2>XAGUSD <span class="tf">1D</span></h2>
+      <div class="panels">
+        <div class="panel">
+          <h3>Risk-boundary breaches (VaR 95%)</h3>
+          <p class="big">4.3<span class="unit">%</span> <span class="target">target 5%</span></p>
+          <div class="bar"><span class="fill ok" style="width:43%"></span><span class="mark" style="inset-inline-start:50%"></span></div>
+          <p><span class="pill ok">Sound calibration — the band describes the risk honestly</span></p>
+          <p class="line ok">✓ Formal Kupiec test: calibration not rejected at 95% confidence (p=0.88)</p>
+          <p class="line ok">✓ Timing (Christoffersen): breaches are dispersed — no clustering</p>
+          <p class="src">Sample: 23 scored readings (23 live &#183; 0 historical sweep) &#183; 1 actual breaches.</p>
+        </div>
+        <div class="panel">
+          <h3>Loss depth on breach days (ES 95%)</h3>
+          <p class="muted big-muted">Sample too small</p><p class="src">1 breach days with a recorded ES — minimum 10.</p>
+        </div>
+        <div class="panel wide">
+          <h3>Probability cone — each horizon on its own</h3>
+          <p class="src">Each edge is a one-sided 95% bound: the healthy standard is ~5% broken per side, at every horizon.</p>
+          <table class="horizons"><thead><tr><th>Horizon</th><th>Lower edge</th><th>Upper edge</th></tr></thead><tbody>
+            <tr><td>1 day</td><td><span class="pass">5.2% ✓</span></td><td><span class="pass">5.1% ✓</span></td></tr>
+            <tr><td>5 day</td><td><span class="pass">5.6% ✓</span></td><td><span class="fail">6.1% ⚠</span></td></tr>
+            <tr><td>10 day</td><td><span class="fail">6% ⚠</span></td><td><span class="fail">7.6% ⚠</span></td></tr>
+            <tr><td>20 day</td><td><span class="pass">4.8% ✓</span></td><td><span class="fail">7.5% ⚠</span></td></tr>
+          </tbody></table>
+          <p class="src">For horizons &gt; 1 the evaluation windows overlap, so Kupiec is indicative there rather than conclusive — the rate itself stays unbiased.</p>
+        </div>
+        <div class="panel">
+          <h3>Holding rate of tested support/resistance</h3>
+          <p class="side"><span class="side-label">Supports</span> <span class="pill warn">48.5% held</span> <span class="src">(1015 of 2094 tests)</span></p>
+          <p class="side"><span class="side-label">Resistances</span> <span class="pill warn">48.1% held</span> <span class="src">(987 of 2050 tests)</span></p>
+        </div>
+      </div>
+    </section>
+    <section class="symbol">
+      <h2>XAUUSD <span class="tf">1D</span></h2>
+      <div class="panels">
+        <div class="panel">
+          <h3>Risk-boundary breaches (VaR 95%)</h3>
+          <p class="big">5.7<span class="unit">%</span> <span class="target">target 5%</span></p>
+          <div class="bar"><span class="fill ok" style="width:57%"></span><span class="mark" style="inset-inline-start:50%"></span></div>
+          <p><span class="pill ok">Sound calibration — the band describes the risk honestly</span></p>
+          <p class="line ok">✓ Formal Kupiec test: calibration not rejected at 95% confidence (p=0.05)</p>
+          <p class="line ok">✓ Timing (Christoffersen): breaches are dispersed — no clustering</p>
+          <p class="src">Sample: 3941 scored readings (34 live &#183; 3907 historical sweep) &#183; 224 actual breaches.</p>
+        </div>
+        <div class="panel">
+          <h3>Loss depth on breach days (ES 95%)</h3>
+          <p class="big">1.13<span class="unit">×</span> <span class="target">target 1.0&#215;</span></p>
+          <p><span class="pill ok">Realised losses match the declared ES (ratio ~1)</span></p>
+          <p class="src">Ratio = mean realised loss &#247; declared ES, over 224 breach days.</p>
+        </div>
+        <div class="panel wide">
+          <h3>Probability cone — each horizon on its own</h3>
+          <p class="src">Each edge is a one-sided 95% bound: the healthy standard is ~5% broken per side, at every horizon.</p>
+          <table class="horizons"><thead><tr><th>Horizon</th><th>Lower edge</th><th>Upper edge</th></tr></thead><tbody>
+            <tr><td>1 day</td><td><span class="pass">5.7% ✓</span></td><td><span class="pass">5% ✓</span></td></tr>
+            <tr><td>5 day</td><td><span class="pass">5.6% ✓</span></td><td><span class="fail">5.9% ⚠</span></td></tr>
+            <tr><td>10 day</td><td><span class="pass">5.3% ✓</span></td><td><span class="fail">6.6% ⚠</span></td></tr>
+            <tr><td>20 day</td><td><span class="pass">4.8% ✓</span></td><td><span class="fail">8.1% ⚠</span></td></tr>
+          </tbody></table>
+          <p class="src">For horizons &gt; 1 the evaluation windows overlap, so Kupiec is indicative there rather than conclusive — the rate itself stays unbiased.</p>
+        </div>
+        <div class="panel">
+          <h3>Holding rate of tested support/resistance</h3>
+          <p class="side"><span class="side-label">Supports</span> <span class="pill warn">51.4% held</span> <span class="src">(938 of 1825 tests)</span></p>
+          <p class="side"><span class="side-label">Resistances</span> <span class="pill muted">40.8% held</span> <span class="src">(754 of 1847 tests)</span></p>
+        </div>
+      </div>
+    </section>
+
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <p>Educational content only — not a trade recommendation. Financial risk is real; manage your capital wisely.</p>
+        <p class="mono">METRIC RISK / PUBLIC ARCHIVE</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
