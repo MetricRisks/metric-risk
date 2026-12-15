@@ -149,11 +149,8 @@
              letter-spacing: .04em; direction: ltr; }
     .state::before { width: 6px; height: 6px; border-radius: 50%;
                      background: currentColor; content: ""; }
-    .state.up { color: var(--up); background: var(--up-bg); }
-    .state.down { color: var(--down); background: var(--down-bg); }
-    .state.range { color: var(--range); background: var(--range-bg); }
-    .state.alert { color: var(--alert); background: var(--alert-bg); }
-    .state.unknown { color: var(--unknown); background: var(--unknown-bg); }
+    /* The name says the state; the colour does not rank it. One neutral pill for all. */
+    .state { color: var(--ink); background: var(--surface-hi); }
     .arrow { color: var(--faint); font-size: 1.1rem; text-align: end;
              transition: color 160ms ease, transform 160ms ease; }
     .archive-row:hover .arrow, .archive-row:focus-visible .arrow { color: var(--accent); }
@@ -221,12 +218,9 @@
     /* The symbol is the page's h1; it keeps the look the plain div had. */
     .page .regime-title { margin: 0; font: inherit; letter-spacing: normal; }
     .regime-band { padding-block: 28px; padding-inline-start: 20px;
-                   border-inline-start: 4px solid var(--regime-color, var(--accent));
+                   border-inline-start: 4px solid var(--accent);
                    margin-block: 28px 0; display: grid;
                    grid-template-columns: 1fr auto; gap: 20px 32px; align-items: start; }
-    .regime-band.down  { --regime-color: var(--down); }
-    .regime-band.up    { --regime-color: var(--up);   }
-    .regime-band.range { --regime-color: var(--range); }
     .regime-eyebrow { font-family: var(--mono); font-size: 10px; color: var(--faint);
                       letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px;
                       direction: ltr; }
@@ -236,7 +230,7 @@
     .regime-tf { font-family: var(--mono); font-size: 18px; color: var(--muted);
                  font-weight: 400; margin-inline-start: 10px; }
     .regime-label { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px;
-                    font-size: 13px; font-weight: 500; color: var(--regime-color, var(--accent)); }
+                    font-size: 13px; font-weight: 500; color: var(--ink); }
     .regime-label::before { content: ""; display: block; width: 8px; height: 8px;
                             border-radius: 50%; background: currentColor; }
     .regime-meta { text-align: end; direction: ltr; }
@@ -276,8 +270,6 @@
     .dk { font-size: 12px; color: var(--muted); }
     .dv { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink);
           white-space: nowrap; direction: ltr; font-variant-numeric: tabular-nums; }
-    .dv.neg  { color: var(--down);   }
-    .dv.pos  { color: var(--up);     }
     .dv.warn { color: var(--range);  }
     .dv.acc  { color: var(--accent); }
     .tf-list { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -285,25 +277,20 @@
                background: var(--surface); border: 1px solid var(--line-hi); font-size: 12px; }
     .tf-pill .tf-name { font-family: var(--mono); font-size: 10px; color: var(--faint); }
     .tf-tag { font-family: var(--mono); font-size: 10px; font-weight: 500; padding: 2px 7px; }
-    .tf-tag.down  { color: var(--down);  background: var(--down-bg); }
-    .tf-tag.range { color: var(--range); background: var(--range-bg); }
-    .tf-tag.up    { color: var(--up);    background: var(--up-bg);   }
+    .tf-tag { color: var(--ink); background: var(--surface-hi); }
     .tf-note-text { margin-top: 12px; font-family: var(--mono); font-size: 11px;
                     color: var(--muted); }
     .factors-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     .fblock-title { font-family: var(--mono); font-size: 9px; letter-spacing: .1em;
                     text-transform: uppercase; padding-bottom: 8px;
-                    border-bottom: 1px solid var(--line-hi); margin-bottom: 0; }
-    .fblock-title.pro { color: var(--up);   }
-    .fblock-title.con { color: var(--down); }
+                    border-bottom: 1px solid var(--line-hi); margin-bottom: 0;
+                    color: var(--muted); }
     .fi { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0;
           border-bottom: 1px solid var(--line); font-size: 12px;
           color: var(--muted); line-height: 1.5; }
     .fi:last-child { border-bottom: none; }
     .fi-mark { font-family: var(--mono); font-weight: 600; flex: 0 0 auto; font-size: 13px; }
-    .fi-mark.pro { color: var(--up);   }
-    .fi-mark.con { color: var(--down); }
-    .fi-mark:not(.pro):not(.con) { color: var(--muted); }
+    .fi-mark { color: var(--muted); }
     .callout { margin-block: 0 28px; padding: 14px 18px;
                border-inline-start: 3px solid var(--accent); background: var(--surface); }
     .callout-label { font-family: var(--mono); font-size: 9px; color: var(--accent);
@@ -403,7 +390,7 @@
 
     <main>
   <article class="page report-page">
-      <div class="regime-band down">
+      <div class="regime-band">
     <div>
       <div class="regime-eyebrow">EURUSD · 1D</div>
       <h1 class="regime-title" aria-label="EURUSD 1D"><span class="regime-symbol">EURUSD</span><span class="regime-tf">1D</span></h1>
@@ -445,12 +432,12 @@
     <div class="data-cols">
       <div>
         <div class="data-block-title">MOMENTUM</div>
-        <div class="dr"><span class="dk">RSI (14)</span><span class="dv neg">38.3</span></div>
-        <div class="dr"><span class="dk">MACD Histogram</span><span class="dv pos">0.00018</span></div>
+        <div class="dr"><span class="dk">RSI (14)</span><span class="dv">38.3</span></div>
+        <div class="dr"><span class="dk">MACD Histogram</span><span class="dv">0.00018</span></div>
         <div class="dr"><span class="dk">ADX</span><span class="dv">—</span></div>
         <div class="dr"><span class="dk">+DI / −DI</span><span class="dv">—</span></div>
-        <div class="dr"><span class="dk">Trend Score ◆</span><span class="dv neg">-71</span></div>
-        <div class="dr"><span class="dk">Momentum Score ◆</span><span class="dv neg">-8</span></div>
+        <div class="dr"><span class="dk">Trend Score ◆</span><span class="dv">-71</span></div>
+        <div class="dr"><span class="dk">Momentum Score ◆</span><span class="dv">-8</span></div>
       </div>
       <div>
         <div class="data-block-title">RISK &amp; RANGE</div>
@@ -465,7 +452,7 @@
   </section>
       <section class="section">
     <h2 class="section-title">TIMEFRAME ALIGNMENT</h2>
-    <div class="tf-list"><div class="tf-pill"><span class="tf-name">1D</span><span class="tf-tag down">Downtrend</span></div><div class="tf-pill"><span class="tf-name">1W</span><span class="tf-tag down">Downtrend</span></div></div>
+    <div class="tf-list"><div class="tf-pill"><span class="tf-name">1D</span><span class="tf-tag">Downtrend</span></div><div class="tf-pill"><span class="tf-name">1W</span><span class="tf-tag">Downtrend</span></div></div>
     <p class="tf-note-text">Agreement ◆: 100% &#183; Fully aligned</p>
   </section>
       <section class="section">
