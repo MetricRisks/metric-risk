@@ -101,6 +101,7 @@
                         letter-spacing: .08em; text-transform: uppercase; }
 
     .archive-section { padding-block: 12px 72px; }
+    .archive-section > .disc { margin: 24px 0 0; }
     .section-head { display: flex; align-items: end; justify-content: space-between;
                     gap: 24px; margin-bottom: 23px; }
     .section-head h2 { margin: 0; font-family: var(--display);
@@ -159,7 +160,7 @@
     .empty { color: var(--muted); padding: 28px 18px; }
 
     .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
-             margin-bottom: 72px; background: var(--line);
+             margin-bottom: 24px; background: var(--line);
              border-block: 1px solid var(--line); }
     .note { min-height: 178px; padding: 28px; background: var(--surface); }
     .note h2 { margin: 0 0 12px; font-family: var(--display); font-size: 1.55rem;
@@ -475,6 +476,21 @@
       فهرس للتحاليل المنشورة — وليس وعداً بما سيحدث لاحقاً.
     </aside>
   </section>
+ <section class="notes">
+   <article class="note">
+     <p class="note-label">سجل المعايرة</p>
+     <h2>الأرقام مُقيَّمة، لا مُدّعاة.</h2>
+     <p>كل قراءة تعلن حدّ مخاطرة عند 95%، ويُقاس لاحقاً مقابل ما فعله السعر فعلاً. النتيجة منشورة كما هي، بما فيها ما هو أسوأ من الهدف.</p>
+     <a href="calibration.html">اقرأ سجل المعايرة &rarr;</a>
+   </article>
+   <article class="note">
+     <p class="note-label">التوثيق</p>
+     <h2>اقرأ القراءة نفسها.</h2>
+     <p>كل صف يفتح التحليل المنشور كاملاً. والتوثيق يشرح كيف يعمل المحرّك ومن أين جاء كل رقم فيه.</p>
+     <a href="docs.html">افتح التوثيق &rarr;</a>
+   </article>
+ </section>
+
  <section class="archive-section">
    <div class="section-head">
      <div>
@@ -580,21 +596,6 @@
 
    </div>
 <p class="disc">يخصّ التقارير المبنية على أسعار البنك المركزي الأوروبي، وأولها بتاريخ ⁦2026-12-03⁩. مصدر الأسعار: الأسعار المرجعية لليورو الصادرة عن البنك المركزي الأوروبي (ECB)، سعر واحد لكل يوم عمل يُستعمل هنا إغلاقاً يومياً، وهي متاحة مجاناً على موقع البنك (www.ecb.europa.eu). كل رقم آخر حسبه هذا المحرّك من تلك الأسعار. البنك لم يراجع هذا التقرير ولا يؤيّده. الأسعار المرجعية تُنشر للعلم وليست أسعار تداول.</p>
- </section>
-
- <section class="notes">
-   <article class="note">
-     <p class="note-label">سجل المعايرة</p>
-     <h2>الأرقام مُقيَّمة، لا مُدّعاة.</h2>
-     <p>كل قراءة تعلن حدّ مخاطرة عند 95%، ويُقاس لاحقاً مقابل ما فعله السعر فعلاً. النتيجة منشورة كما هي، بما فيها ما هو أسوأ من الهدف.</p>
-     <a href="calibration.html">اقرأ سجل المعايرة &rarr;</a>
-   </article>
-   <article class="note">
-     <p class="note-label">التوثيق</p>
-     <h2>اقرأ القراءة نفسها.</h2>
-     <p>كل صف يفتح التحليل المنشور كاملاً. والتوثيق يشرح كيف يعمل المحرّك ومن أين جاء كل رقم فيه.</p>
-     <a href="docs.html">افتح التوثيق &rarr;</a>
-   </article>
  </section>
     </main>
 

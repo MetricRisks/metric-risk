@@ -15,30 +15,18 @@
     /* Same tokens as the archive and report pages — this is the page the sale material
        points at, so it cannot be the one page wearing a different identity. */
     :root {
-      color-scheme: light dark;
-      --paper: #f3f1eb; --surface: #fbfaf7; --surface-strong: #e8e5dc;
-      --ink: #1a211f; --muted: #5b625d; --faint: #6f766f;
-      --line: #d5d5cd; --line-strong: #aeb5ad;
-      --accent: #b03f28;
-      --ok: #0e6047; --ok-soft: #dcece5;
-      --warn: #7d520f; --warn-soft: #f2e8cc;
-      --neutral: #565c57; --neutral-soft: #e2e4df;
+      color-scheme: dark;
+      --paper: #0c0d0f; --surface: #141618; --surface-strong: #1b1f24;
+      --ink: #e2e5ea; --muted: #8892a0; --faint: #78828f;
+      --line: #1e2128; --line-strong: #2e3440;
+      --accent: #f5821f;
+      --ok: #00c064; --ok-soft: #001c10;
+      --warn: #e6b30a; --warn-soft: #1a1500;
+      --neutral: #8892a0; --neutral-soft: #1e2128;
       --display: "Noto Sans Arabic", Georgia, serif;
       --body: "Noto Sans Arabic", ui-sans-serif, system-ui, Segoe UI, Tahoma, sans-serif;
       --mono: "DM Mono", "Noto Sans Arabic", "Segoe UI", Tahoma, ui-sans-serif, sans-serif;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --paper: #161a18; --surface: #1d2421; --surface-strong: #26302b;
-        --ink: #edf0e9; --muted: #a5afa8; --faint: #737d76;
-        --line: #37423c; --line-strong: #59665e;
-        --accent: #f0785b;
-        --ok: #61c69f; --ok-soft: #1e3d33;
-        --warn: #e4b363; --warn-soft: #433520;
-        --neutral: #a8b0aa; --neutral-soft: #303733;
-      }
-    }
-
     * { box-sizing: border-box; }
     body { margin: 0; min-width: 320px; background: var(--paper); color: var(--ink);
            font-family: var(--body); line-height: 1.7; }
@@ -83,9 +71,12 @@
                  letter-spacing: .08em; direction: ltr; }
     .tf { color: var(--muted); font-size: .8rem; font-weight: 400; }
 
+    /* Each panel carries its own border: a shared grey ground showed through as an
+       empty block wherever a row held fewer panels than columns. */
     .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-              gap: 1px; background: var(--line); border: 1px solid var(--line); }
-    .panel { background: var(--surface); padding: 1.3rem 1.4rem; }
+              gap: 12px; }
+    .panel { background: var(--surface); border: 1px solid var(--line);
+             padding: 1.3rem 1.4rem; }
     .panel.wide { grid-column: 1 / -1; }
     .panel h3 { margin: 0 0 .8rem; color: var(--muted); font-family: var(--mono);
                 font-size: .68rem; font-weight: 500; letter-spacing: .1em;
@@ -218,6 +209,11 @@
           <p><span class="pill ok">الخسائر الفعلية تطابق الـ ES المُعلَن (النسبة ~1)</span></p>
           <p class="src">النسبة = متوسط الخسارة الفعلية &#247; الـ ES المُعلَن، على 368 يوم خرق.</p>
         </div>
+        <div class="panel">
+          <h3>صمود الدعوم/المقاومات المُختبَرة</h3>
+          <p class="side"><span class="side-label">الدعوم</span> <span class="pill warn">47.9% صمود</span> <span class="src">(1597 من 3332 اختبار)</span></p>
+          <p class="side"><span class="side-label">المقاومات</span> <span class="pill warn">52% صمود</span> <span class="src">(1795 من 3451 اختبار)</span></p>
+        </div>
         <div class="panel wide">
           <h3>مخروط الاحتمالات — كل أفق زمني على حدة</h3>
           <p class="src">كل حدّ بوابة 95% أحادية: المعيار الصحّي أن يُكسر ~5% لكل جانب، عند كل أفق.</p>
@@ -228,11 +224,6 @@
             <tr><td>20 يوم</td><td><span class="fail">5.5% ⚠</span></td><td><span class="fail">6.1% ⚠</span></td></tr>
           </tbody></table>
           <p class="src">للآفاق &gt; 1 تتداخل نوافذ التقييم، فاختبار Kupiec عندها إرشادي لا قطعي — والنسبة تبقى غير متحيّزة.</p>
-        </div>
-        <div class="panel">
-          <h3>صمود الدعوم/المقاومات المُختبَرة</h3>
-          <p class="side"><span class="side-label">الدعوم</span> <span class="pill warn">47.9% صمود</span> <span class="src">(1597 من 3332 اختبار)</span></p>
-          <p class="side"><span class="side-label">المقاومات</span> <span class="pill warn">52% صمود</span> <span class="src">(1795 من 3451 اختبار)</span></p>
         </div>
       </div>
     </section>

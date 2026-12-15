@@ -101,6 +101,7 @@
                         letter-spacing: .08em; text-transform: uppercase; }
 
     .archive-section { padding-block: 12px 72px; }
+    .archive-section > .disc { margin: 24px 0 0; }
     .section-head { display: flex; align-items: end; justify-content: space-between;
                     gap: 24px; margin-bottom: 23px; }
     .section-head h2 { margin: 0; font-family: var(--display);
@@ -159,7 +160,7 @@
     .empty { color: var(--muted); padding: 28px 18px; }
 
     .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
-             margin-bottom: 72px; background: var(--line);
+             margin-bottom: 24px; background: var(--line);
              border-block: 1px solid var(--line); }
     .note { min-height: 178px; padding: 28px; background: var(--surface); }
     .note h2 { margin: 0 0 12px; font-family: var(--display); font-size: 1.55rem;
@@ -434,6 +435,21 @@
       An index of published analyses — not a promise about what happens next.
     </aside>
   </section>
+ <section class="notes">
+   <article class="note">
+     <p class="note-label">Calibration record</p>
+     <h2>The numbers are scored, not claimed.</h2>
+     <p>Every reading declares a 95% risk boundary, and every one is graded afterwards against what the price actually did. The record is published as it stands, including where it runs worse than target.</p>
+     <a href="calibration-en.html">Read the calibration record &rarr;</a>
+   </article>
+   <article class="note">
+     <p class="note-label">Documentation</p>
+     <h2>Read the reading itself.</h2>
+     <p>Each row opens the full published analysis. The documentation explains how the engine works and where every number in it came from.</p>
+     <a href="docs-en.html">Open the documentation &rarr;</a>
+   </article>
+ </section>
+
  <section class="archive-section">
    <div class="section-head">
      <div>
@@ -539,21 +555,6 @@
 
    </div>
 <p class="disc">Applies to the reports built on ECB prices, the first of them dated 2026-12-03. Price source: European Central Bank (ECB) euro reference rates, one rate per working day, used here as the daily close; available free of charge on the ECB website (www.ecb.europa.eu). Every other figure is calculated by this engine from those rates. The ECB has not reviewed or endorsed this report. Reference rates are published for information and are not traded prices.</p>
- </section>
-
- <section class="notes">
-   <article class="note">
-     <p class="note-label">Calibration record</p>
-     <h2>The numbers are scored, not claimed.</h2>
-     <p>Every reading declares a 95% risk boundary, and every one is graded afterwards against what the price actually did. The record is published as it stands, including where it runs worse than target.</p>
-     <a href="calibration-en.html">Read the calibration record &rarr;</a>
-   </article>
-   <article class="note">
-     <p class="note-label">Documentation</p>
-     <h2>Read the reading itself.</h2>
-     <p>Each row opens the full published analysis. The documentation explains how the engine works and where every number in it came from.</p>
-     <a href="docs-en.html">Open the documentation &rarr;</a>
-   </article>
  </section>
     </main>
 
