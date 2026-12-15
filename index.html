@@ -157,7 +157,7 @@
     .archive-row:hover .arrow, .archive-row:focus-visible .arrow { color: var(--accent); }
     .empty { color: var(--muted); padding: 28px 18px; }
 
-    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+    .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
              margin-bottom: 24px; background: var(--line);
              border-block: 1px solid var(--line); }
     .note { min-height: 178px; padding: 28px; background: var(--surface); }
@@ -325,6 +325,12 @@
     details.more[open] summary::before { content: "−"; }
     details.more summary:hover { color: var(--ink); }
     .more-body { padding-bottom: 14px; }
+    .read-term { color: var(--ink); font-weight: 500; }
+    .faq-item { margin: 0 0 28px; max-width: 72ch; }
+    .faq-item:first-of-type { margin-top: 32px; }
+    .faq-item h2 { margin: 0 0 8px; font-family: var(--display); font-size: 1.15rem;
+                   font-weight: 500; letter-spacing: normal; color: var(--ink); }
+    .faq-item p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.8; }
     .context-head { display: flex; align-items: baseline; justify-content: space-between;
                     gap: 12px; margin-bottom: 16px; }
     .context-head .section-title { margin: 0; }
@@ -406,6 +412,9 @@
     .callout p { font-size: 15px; line-height: 1.8; }
     /* Section names are Arabic now: right to left, the body face, no letter-spacing. */
     .more-toggle { font-family: var(--body); font-size: 13px; }
+    .faq-item h2 { font-family: var(--body); font-size: 18px; font-weight: 500; }
+    .faq-item p { font-size: 16px; line-height: 1.9; }
+    .read-term { font-weight: 600; }
     .section-title, .data-block-title, .callout-label, details.more summary {
       font-family: var(--body); direction: rtl; letter-spacing: normal;
       text-transform: none; }
@@ -485,6 +494,12 @@
      <h2>اقرأ القراءة نفسها.</h2>
      <p>كل صف يفتح التحليل المنشور كاملاً. والتوثيق يشرح كيف يعمل المحرّك ومن أين جاء كل رقم فيه.</p>
      <a href="docs.html">افتح التوثيق &rarr;</a>
+   </article>
+   <article class="note">
+     <p class="note-label">أسئلة وأجوبة</p>
+     <h2>ماذا تعني الأرقام؟</h2>
+     <p>إجابات بسيطة عن حالة السوق وVaR ومعدل الخرق ومصدر الأسعار.</p>
+     <a href="faq.html">اقرأ الأسئلة والأجوبة &rarr;</a>
    </article>
  </section>
 

@@ -157,7 +157,7 @@
     .archive-row:hover .arrow, .archive-row:focus-visible .arrow { color: var(--accent); }
     .empty { color: var(--muted); padding: 28px 18px; }
 
-    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+    .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
              margin-bottom: 24px; background: var(--line);
              border-block: 1px solid var(--line); }
     .note { min-height: 178px; padding: 28px; background: var(--surface); }
@@ -325,6 +325,12 @@
     details.more[open] summary::before { content: "−"; }
     details.more summary:hover { color: var(--ink); }
     .more-body { padding-bottom: 14px; }
+    .read-term { color: var(--ink); font-weight: 500; }
+    .faq-item { margin: 0 0 28px; max-width: 72ch; }
+    .faq-item:first-of-type { margin-top: 32px; }
+    .faq-item h2 { margin: 0 0 8px; font-family: var(--display); font-size: 1.15rem;
+                   font-weight: 500; letter-spacing: normal; color: var(--ink); }
+    .faq-item p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.8; }
     .context-head { display: flex; align-items: baseline; justify-content: space-between;
                     gap: 12px; margin-bottom: 16px; }
     .context-head .section-title { margin: 0; }
@@ -443,6 +449,12 @@
      <h2>Read the reading itself.</h2>
      <p>Each row opens the full published analysis. The documentation explains how the engine works and where every number in it came from.</p>
      <a href="docs-en.html">Open the documentation &rarr;</a>
+   </article>
+   <article class="note">
+     <p class="note-label">Questions and answers</p>
+     <h2>What the numbers mean.</h2>
+     <p>Plain answers on market state, VaR, the breach rate and where the prices come from.</p>
+     <a href="faq-en.html">Read the questions &rarr;</a>
    </article>
  </section>
 

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Questions and answers — Metric Risk — Market Watch</title>
+  <meta name="description" content="What Metric Risk is, what its figures mean, where the prices come from, and how it checks itself.">
+  <link rel="canonical" href="https://metricrisks.github.io/metric-risk/faq-en.html">
+  <link rel="alternate" hreflang="ar" href="https://metricrisks.github.io/metric-risk/faq.html">
+  <link rel="alternate" hreflang="en" href="https://metricrisks.github.io/metric-risk/faq-en.html">
+  <link rel="alternate" hreflang="x-default" href="https://metricrisks.github.io/metric-risk/faq.html">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"FAQPage","name":"Questions and answers","description":"What Metric Risk is, what its figures mean, where the prices come from, and how it checks itself.","inLanguage":"en","url":"https://metricrisks.github.io/metric-risk/faq-en.html","isPartOf":{"@type":"WebSite","name":"Metric Risk","url":"https://metricrisks.github.io/metric-risk/","inLanguage":["ar","en"],"publisher":{"@type":"Organization","name":"Metric Risk","url":"https://metricrisks.github.io/metric-risk/","image":"https://metricrisks.github.io/metric-risk/og-image.png"}},"mainEntity":[{"@type":"Question","name":"What is Metric Risk?","acceptedAnswer":{"@type":"Answer","text":"A public, dated archive of market-state readings. Each entry records how the market looked on a given day: its state, how large its normal moves are, and the levels that would break the reading. The archive also records how often price crossed the risk boundaries it published."}},{"@type":"Question","name":"Does it predict price or tell me what to trade?","acceptedAnswer":{"@type":"Answer","text":"No. It describes and measures; it does not forecast, and nothing on the site is a trade recommendation. It watches. It doesn\u0027t predict. The decision always belongs to the reader."}},{"@type":"Question","name":"What does the market state mean?","acceptedAnswer":{"@type":"Answer","text":"It names how price has been behaving over recent bars: uptrend, downtrend, sideways range, or high volatility and chaos. When the recent bars do not fit any of these, the reading says \u0022not clearly classified\u0022. The strength word (weak, moderate, strong) says how clear the pattern is. Every trending reading also names the level at which the reading stops holding."}},{"@type":"Question","name":"What is VaR 95%?","acceptedAnswer":{"@type":"Answer","text":"Value at Risk at 95% is a boundary around the normal range of one bar, written as a percentage of price. It is set so that, on an honest model, price crosses it on about 5% of bars. It describes ordinary movement; it is not the worst case and not a loss estimate for any position."}},{"@type":"Question","name":"What is the breach rate, and why is it published?","acceptedAnswer":{"@type":"Answer","text":"It is the share of scored readings in which price actually crossed the published boundary. For a 95% boundary the target is about 5%: more would mean the risk was understated, less would mean it was overstated. It is computed point in time, with no look-ahead, and shown next to the number of readings behind it. The calibration record gives the formal test and says when a sample is too small to judge."}},{"@type":"Question","name":"What is the probability cone?","acceptedAnswer":{"@type":"Answer","text":"A band around the price that widens with time, drawn for 1, 5, 10 and 20 bars. Each edge is a one-sided 95% bound, so each edge should be crossed on about 1 bar in 20. It describes how uncertainty grows; it is not a forecast of where price will go. Edges that did not hold up in the calibration test are flagged with a triangle."}},{"@type":"Question","name":"What does the confidence score mean?","acceptedAnswer":{"@type":"Answer","text":"A score from 0 to 100 built by the engine\u0027s own formula from measurable parts of the reading, such as trend strength, volatility stability, pattern health and data quality. It says how much evidence the reading rests on, and is shown with its rank among that symbol\u0027s own past sessions. It is not the chance that a trade will win. The \u25C6 marks every figure the engine composes itself; standard indicators such as RSI, ATR and MACD carry no mark."}},{"@type":"Question","name":"Where do the prices come from?","acceptedAnswer":{"@type":"Answer","text":"The current EUR/USD readings use the European Central Bank\u0027s euro reference rates: one rate per working day, used here as the daily close, and free on the ECB website. These are reference rates published for information, not traded prices. Every other figure is calculated by the engine from them. The ECB has not reviewed or endorsed the site. Earlier readings on another price source are kept as an archive and are not mixed with the current record."}},{"@type":"Question","name":"Is this financial advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is educational content only, not a trade recommendation. Financial risk is real; manage your capital wisely."}}]}]}</script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Metric Risk — Market Watch">
+  <meta property="og:title" content="Questions and answers — Metric Risk — Market Watch">
+  <meta property="og:description" content="What Metric Risk is, what its figures mean, where the prices come from, and how it checks itself.">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://metricrisks.github.io/metric-risk/faq-en.html">
+  <meta property="og:image" content="https://metricrisks.github.io/metric-risk/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Metric Risk: how much risk is in the market today, in numbers. It watches. It doesn&#39;t predict.">
+  <meta name="twitter:image" content="https://metricrisks.github.io/metric-risk/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap">
+  <style>
+    @font-face { font-family: "Noto Sans Arabic"; font-style: normal; font-weight: 400 500;
+                 font-display: optional; src: url(fonts/noto-sans-arabic.woff2) format("woff2"); }
+    @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 400;
+                 font-display: optional; src: url(fonts/dm-mono-400.woff2) format("woff2"); }
+    @font-face { font-family: "DM Mono"; font-style: normal; font-weight: 500;
+                 font-display: optional; src: url(fonts/dm-mono-500.woff2) format("woff2"); }
+    /* Design system — dark-first, teal accent, Space Grotesk display. */
+    :root {
+      color-scheme: dark;
+      --bg:         #0c0d0f; --surface: #141618; --surface-hi: #1b1f24;
+      --ink:        #e2e5ea; --muted:   #8892a0; --faint:      #78828f;
+      --line:       #1e2128; --line-hi: #2e3440;
+      --accent:     #f5821f;
+      --up:         #00c064; --up-bg:   #001c10;
+      --down:       #e8534a; --down-bg: #1e0808;
+      --range:      #e6b30a; --range-bg: #1a1500;
+      --alert:      #fb923c; --alert-bg: #1e0f00;
+      --unknown:    #8892a0; --unknown-bg: #1e2128;
+      --display: "Space Grotesk", ui-sans-serif, sans-serif;
+      --body:    "Space Grotesk", ui-sans-serif, sans-serif;
+      --mono: "DM Mono", ui-monospace, "Courier New", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: var(--bg); color: var(--ink);
+           font-family: var(--body); line-height: 1.7; }
+    a { color: inherit; }
+    .site-shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+
+    .topbar { display: flex; align-items: center; justify-content: space-between;
+              gap: 28px; min-height: 78px; border-bottom: 1px solid var(--line); }
+    .wordmark { color: var(--ink); font-family: var(--mono); font-size: .84rem;
+                font-weight: 500; letter-spacing: .13em; text-decoration: none;
+                white-space: nowrap; direction: ltr; }
+    .wordmark span { color: var(--accent); }
+    .nav { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 34px);
+           flex-wrap: wrap; font-size: .78rem; }
+    .nav a { color: var(--muted); text-decoration: none; }
+    .nav a:hover, .nav a:focus-visible { color: var(--accent); }
+    .nav .lang { padding: 7px 10px; border: 1px solid var(--line-hi);
+                 color: var(--ink); font-family: var(--mono); font-size: .7rem; }
+
+    .signal-strip { display: flex; align-items: center; gap: 10px; min-height: 47px;
+                    border-bottom: 1px solid var(--line); color: var(--muted);
+                    font-family: var(--mono); font-size: .67rem; }
+    .signal-strip p { margin: 0; }
+    .signal-dot { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%;
+                  background: var(--accent); }
+    .strip-code { margin-inline-start: auto; color: var(--faint); direction: ltr;
+                  white-space: nowrap; }
+
+    .eyebrow, .section-kicker, .note-label {
+      margin: 0 0 16px; color: var(--accent); font-family: var(--mono);
+      font-size: .68rem; letter-spacing: .11em; text-transform: uppercase; }
+
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(220px, .42fr);
+            gap: 48px; padding-block: clamp(48px, 7vw, 84px) 64px; }
+    .hero h1 { max-width: 680px; margin: 0; font-family: var(--display);
+               font-size: clamp(2.6rem, 6vw, 4.6rem); font-weight: 500;
+               letter-spacing: -.045em; line-height: .95; text-wrap: balance; }
+    .hero h1 em { color: var(--accent); font-style: normal; }
+    /* The whole product in one sentence, above the archive it is evidence for. */
+    .claim { max-width: 22ch; margin: 26px 0 0; font-family: var(--display);
+             font-size: clamp(1.45rem, 2.6vw, 2.1rem); font-weight: 500;
+             line-height: 1.25; letter-spacing: -.02em; text-wrap: balance;
+             color: var(--ink); }
+    .claim em { font-style: normal; color: var(--accent); }
+    .lede { max-width: 550px; margin: 20px 0 0; color: var(--muted);
+            font-size: clamp(1rem, 1.7vw, 1.15rem); line-height: 1.85; }
+    .hero-note { align-self: end; padding-inline-start: 20px;
+                 border-inline-start: 2px solid var(--accent); color: var(--muted);
+                 font-size: .87rem; }
+    .hero-note strong { display: block; margin-bottom: 8px; color: var(--ink);
+                        font-family: var(--mono); font-size: .68rem; font-weight: 500;
+                        letter-spacing: .08em; text-transform: uppercase; }
+
+    .archive-section { padding-block: 12px 72px; }
+    .archive-section > .disc { margin: 24px 0 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between;
+                    gap: 24px; margin-bottom: 23px; }
+    .section-head h2 { margin: 0; font-family: var(--display);
+                       font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 500;
+                       letter-spacing: -.035em; line-height: 1; }
+    .section-meta { margin: 0; color: var(--muted); font-family: var(--mono);
+                    font-size: .68rem; text-align: start; direction: ltr; }
+
+    .archive-panel { border-top: 1px solid var(--line-hi); }
+    /* The filter is radio state plus sibling selectors: it works with scripting off,
+       and a reader who never loads the CSS still gets every row. */
+    .filter-state { position: absolute; width: 1px; height: 1px; overflow: hidden;
+                    clip-path: inset(50%); white-space: nowrap; }
+    .filters { display: flex; align-items: center; gap: 8px; min-height: 70px;
+               overflow-x: auto; border-bottom: 1px solid var(--line); }
+    .filters label { padding: 8px 13px; border: 1px solid transparent;
+                     color: var(--muted); cursor: pointer; font-family: var(--mono);
+                     font-size: .69rem; white-space: nowrap; direction: ltr; }
+    .filters label:hover { color: var(--ink); }
+
+    .table-wrap { width: 100%; overflow-x: auto; }
+    .archive-list { min-width: 720px; }
+    .table-head, .archive-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 1.4fr) minmax(90px, .6fr)
+                             minmax(190px, 1.4fr) minmax(180px, 1fr) 35px;
+      align-items: center; gap: 20px; padding-inline: 18px; }
+    .table-head { min-height: 42px; color: var(--faint); font-family: var(--mono);
+                  font-size: .62rem; letter-spacing: .07em; text-transform: uppercase; }
+    .archive-row { min-height: 78px; border-top: 1px solid var(--line);
+                   text-decoration: none;
+                   transition: background 160ms ease, border-color 160ms ease; }
+    .archive-row:hover, .archive-row:focus-visible {
+      background: var(--surface-hi); border-color: var(--line-hi); }
+    .archive-row:last-child { border-bottom: 1px solid var(--line); }
+    .symbol { display: flex; align-items: baseline; gap: 12px; color: var(--ink);
+              font-family: var(--mono); font-size: .92rem; font-weight: 500;
+              letter-spacing: .04em; direction: ltr; }
+    .symbol::before { width: 6px; height: 6px; flex: 0 0 auto; border-radius: 50%;
+                      background: var(--accent); content: ""; }
+    .mono { color: var(--ink); font-family: var(--mono); font-size: .75rem;
+            letter-spacing: .03em; direction: ltr; }
+    .state { display: inline-flex; align-items: center; gap: 10px; justify-self: start;
+             padding: 6px 9px; font-family: var(--mono); font-size: .68rem;
+             letter-spacing: .04em; direction: ltr; }
+    .state::before { width: 6px; height: 6px; border-radius: 50%;
+                     background: currentColor; content: ""; }
+    /* The name says the state; the colour does not rank it. One neutral pill for all. */
+    .state { color: var(--ink); background: var(--surface-hi); }
+    .arrow { color: var(--faint); font-size: 1.1rem; text-align: end;
+             transition: color 160ms ease, transform 160ms ease; }
+    .archive-row:hover .arrow, .archive-row:focus-visible .arrow { color: var(--accent); }
+    .empty { color: var(--muted); padding: 28px 18px; }
+
+    .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+             margin-bottom: 24px; background: var(--line);
+             border-block: 1px solid var(--line); }
+    .note { min-height: 178px; padding: 28px; background: var(--surface); }
+    .note h2 { margin: 0 0 12px; font-family: var(--display); font-size: 1.55rem;
+               font-weight: 500; letter-spacing: -.03em; }
+    .note p { max-width: 480px; margin: 0 0 14px; color: var(--muted); font-size: .9rem; }
+    .note a { color: var(--accent); font-family: var(--mono); font-size: .72rem;
+              letter-spacing: .05em; }
+
+    /* Report and disclaimer pages, in the same shell. */
+    .page { padding-block: clamp(40px, 6vw, 66px) 72px; }
+    .page h1 { margin: 0 0 .3rem; font-family: var(--display);
+               font-size: clamp(2rem, 4vw, 3rem); font-weight: 500;
+               letter-spacing: -.04em; line-height: 1; }
+    .page h1 .tf { color: var(--muted); font-family: var(--mono); font-size: 1rem;
+                   font-weight: 400; letter-spacing: .06em; }
+    .meta { margin: 0 0 1.75rem; color: var(--muted); font-family: var(--mono);
+            font-size: .72rem; letter-spacing: .04em; direction: ltr; }
+    .page p { color: var(--muted); max-width: 68ch; }
+    figure.cone { margin: 0 0 1.75rem; padding: 20px; background: var(--surface);
+                  border: 1px solid var(--line); overflow-x: auto; }
+    figure.cone svg { max-width: 100%; height: auto; display: block;
+                      margin-inline: auto; color: var(--ink); }
+    .message { background: var(--surface); border: 1px solid var(--line);
+               padding: 26px 28px; white-space: normal; }
+    pre.plain { white-space: pre-wrap; word-wrap: break-word; margin: 0;
+                font-family: var(--mono); font-size: .8rem; line-height: 1.85; }
+
+    footer { padding-block: 26px 38px; border-top: 1px solid var(--line-hi);
+             color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; gap: 28px;
+                    font-size: .75rem; }
+    .footer-inner p { margin: 0; }
+    .footer-inner .mono { color: var(--faint); }
+
+    a:focus-visible, .filters label:focus-visible,
+    .filter-state:focus-visible + label { outline: 2px solid var(--accent);
+                                          outline-offset: 3px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media (max-width: 740px) {
+      .site-shell { width: min(100% - 30px, 1180px); }
+      .topbar { align-items: flex-start; flex-direction: column; gap: 16px;
+                padding-block: 21px; }
+      .nav { display: grid; grid-template-columns: repeat(3, auto);
+             justify-content: space-between; align-items: center; gap: 12px 16px;
+             width: 100%; }
+      .nav .lang { justify-self: start; }
+      .hero { display: block; padding-block: 52px 56px; }
+      .hero-note { max-width: 420px; margin-top: 44px; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: 13px; }
+      .notes { grid-template-columns: 1fr; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 9px; }
+    }
+
+    /* ── Structured report ── */
+    .report-page { padding-block: 0 72px; }
+    .section { padding-block: 24px; border-bottom: 1px solid var(--line); }
+    .section:last-child { border-bottom: none; }
+    .section-title { font-family: var(--mono); font-size: 9px; color: var(--accent);
+                     letter-spacing: .14em; text-transform: uppercase; margin: 0 0 16px;
+                     font-weight: 400; line-height: normal; direction: ltr; }
+    /* The symbol is the page's h1; it keeps the look the plain div had. */
+    .page .regime-title { margin: 0; font: inherit; letter-spacing: normal; }
+    .regime-band { padding-block: 28px; padding-inline-start: 20px;
+                   border-inline-start: 4px solid var(--accent);
+                   margin-block: 28px 0; display: grid;
+                   grid-template-columns: 1fr auto; gap: 20px 32px; align-items: start; }
+    .regime-eyebrow { font-family: var(--mono); font-size: 10px; color: var(--faint);
+                      letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px;
+                      direction: ltr; }
+    .regime-symbol { font-family: var(--display); font-size: clamp(40px, 8vw, 64px);
+                     font-weight: 700; letter-spacing: -.02em; line-height: 1;
+                     direction: ltr; color: var(--ink); }
+    .regime-tf { font-family: var(--mono); font-size: 18px; color: var(--muted);
+                 font-weight: 400; margin-inline-start: 10px; }
+    .regime-label { margin-top: 12px; display: inline-flex; align-items: center; gap: 8px;
+                    font-size: 13px; font-weight: 500; color: var(--ink); }
+    .regime-label::before { content: ""; display: block; width: 8px; height: 8px;
+                            border-radius: 50%; background: currentColor; }
+    .regime-meta { text-align: end; direction: ltr; }
+    .regime-price { font-family: var(--display); font-size: clamp(28px, 5vw, 44px);
+                    font-weight: 600; letter-spacing: -.02em; color: var(--ink);
+                    font-variant-numeric: tabular-nums; }
+    /* The day's move is a figure, not a verdict: one neutral colour, the sign says the rest. */
+    .regime-change { font-family: var(--mono); font-size: 12px; margin-top: 4px;
+                     color: var(--muted); }
+    .regime-date { font-family: var(--mono); font-size: 10px; color: var(--faint);
+                   margin-top: 6px; letter-spacing: .06em; }
+    .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+                 border-top: 1px solid var(--line-hi); border-bottom: 1px solid var(--line-hi);
+                 margin-block: 0 28px; }
+    .stat { padding: 16px 18px; border-inline-end: 1px solid var(--line); }
+    .stat:last-child { border-inline-end: none; }
+    .stat-label { font-family: var(--mono); font-size: 9px; color: var(--accent);
+                  letter-spacing: .1em; text-transform: uppercase; margin-bottom: 7px;
+                  direction: ltr; }
+    .stat-value { font-family: var(--display); font-size: 24px; font-weight: 600;
+                  color: var(--ink); direction: ltr; font-variant-numeric: tabular-nums;
+                  letter-spacing: -.02em; }
+    .stat-value.acc  { color: var(--accent); }
+    .stat-note { font-family: var(--mono); font-size: 10px; color: var(--muted);
+                 margin-top: 4px; direction: ltr; }
+    .data-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+    .data-block-title { font-family: var(--mono); font-size: 9px; color: var(--muted);
+                        letter-spacing: .1em; text-transform: uppercase; padding-bottom: 8px;
+                        border-bottom: 1px solid var(--line-hi); margin-bottom: 0;
+                        direction: ltr; }
+    .dr { display: flex; justify-content: space-between; align-items: baseline;
+          gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+    .dr:last-child { border-bottom: none; }
+    .dk { font-size: 12px; color: var(--muted); }
+    .dv { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--ink);
+          white-space: nowrap; direction: ltr; font-variant-numeric: tabular-nums; }
+    .dv.acc  { color: var(--accent); }
+    .tf-list { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .tf-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
+               background: var(--surface); border: 1px solid var(--line-hi); font-size: 12px; }
+    .tf-pill .tf-name { font-family: var(--mono); font-size: 10px; color: var(--faint); }
+    .tf-tag { font-family: var(--mono); font-size: 10px; font-weight: 500; padding: 2px 7px; }
+    .tf-tag { color: var(--ink); background: var(--surface-hi); }
+    .tf-note-text { margin-top: 12px; font-family: var(--mono); font-size: 11px;
+                    color: var(--muted); }
+    .factors-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .fblock-title { font-family: var(--mono); font-size: 9px; letter-spacing: .1em;
+                    text-transform: uppercase; padding-bottom: 8px;
+                    border-bottom: 1px solid var(--line-hi); margin-bottom: 0;
+                    color: var(--muted); }
+    .fi { display: flex; gap: 10px; align-items: flex-start; padding: 9px 0;
+          border-bottom: 1px solid var(--line); font-size: 12px;
+          color: var(--muted); line-height: 1.5; }
+    .fi:last-child { border-bottom: none; }
+    .fi-mark { font-family: var(--mono); font-weight: 600; flex: 0 0 auto; font-size: 13px; }
+    .fi-mark { color: var(--muted); }
+    .callout { margin-block: 0 28px; padding: 14px 18px;
+               border-inline-start: 3px solid var(--accent); background: var(--surface); }
+    .callout-label { font-family: var(--mono); font-size: 9px; color: var(--accent);
+                     letter-spacing: .14em; margin-bottom: 6px; direction: ltr; }
+    .callout p { margin: 0; color: var(--ink); font-size: 13px; line-height: 1.6; }
+    .disc { margin: 0 0 10px; max-width: 78ch; font-size: 12px; line-height: 1.7;
+            color: var(--muted); }
+    .page p.disc { max-width: none; }
+    .disc.warn { color: var(--range); }
+    .tbl-wrap { overflow-x: auto; margin: 2px 0 14px; }
+    table.dt { border-collapse: collapse; font-size: 12px; }
+    table.dt th { font-family: var(--mono); font-size: 9px; font-weight: 400; color: var(--muted);
+                  letter-spacing: .1em; text-transform: uppercase; text-align: start;
+                  padding: 6px 34px 8px 0; border-bottom: 1px solid var(--line-hi);
+                  white-space: nowrap; }
+    table.dt td { padding: 8px 34px 8px 0; border-bottom: 1px solid var(--line);
+                  color: var(--muted); }
+    table.dt tr:last-child td { border-bottom: none; }
+    table.dt .num { font-family: var(--mono); direction: ltr; text-align: right;
+                    white-space: nowrap; font-variant-numeric: tabular-nums; }
+    table.dt td.num { color: var(--ink); font-weight: 500; }
+    table.dt th:last-child, table.dt td:last-child { padding-inline-end: 0; }
+    .disc.mono-line { font-family: var(--mono); direction: ltr; font-size: 11px; }
+    details.more { border-bottom: 1px solid var(--line); }
+    details.more:last-child { border-bottom: none; }
+    details.more summary { cursor: pointer; padding-block: 12px; list-style: none;
+                           font-family: var(--mono); font-size: 10px; color: var(--muted);
+                           letter-spacing: .1em; text-transform: uppercase; direction: ltr;
+                           display: flex; align-items: center; gap: 10px; }
+    details.more summary::-webkit-details-marker { display: none; }
+    details.more summary::before { content: "+"; color: var(--accent); font-weight: 500; }
+    details.more[open] summary::before { content: "−"; }
+    details.more summary:hover { color: var(--ink); }
+    .more-body { padding-bottom: 14px; }
+    .read-term { color: var(--ink); font-weight: 500; }
+    .faq-item { margin: 0 0 28px; max-width: 72ch; }
+    .faq-item:first-of-type { margin-top: 32px; }
+    .faq-item h2 { margin: 0 0 8px; font-family: var(--display); font-size: 1.15rem;
+                   font-weight: 500; letter-spacing: normal; color: var(--ink); }
+    .faq-item p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.8; }
+    .context-head { display: flex; align-items: baseline; justify-content: space-between;
+                    gap: 12px; margin-bottom: 16px; }
+    .context-head .section-title { margin: 0; }
+    .more-toggle { font-family: var(--mono); font-size: 11px; color: var(--muted);
+                   background: none; border: 1px solid var(--line-hi); padding: 6px 12px;
+                   cursor: pointer; }
+    .more-toggle:hover, .more-toggle:focus-visible { color: var(--ink); border-color: var(--muted); }
+    figure.cone .cone-compact { display: none; }
+    /* Phone rules for the report. Keep them after the rules they override: placed above
+       them they lose, which is what left the report in two cramped columns on a phone. */
+    @media (max-width: 740px) {
+      .signal-strip { padding-block: 10px; font-size: 11.5px; }
+      .strip-code { display: none; }
+      .eyebrow, .section-kicker, .note-label, .hero-note strong, .section-meta,
+      .state { font-size: 11.5px; }
+      .nav .lang { font-size: 12.5px; }
+      .data-cols { grid-template-columns: 1fr; gap: 20px; }
+      .factors-cols { grid-template-columns: 1fr; gap: 20px; }
+      .regime-band { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+      .stat { border-bottom: 1px solid var(--line); }
+      .section-title, .stat-label, .data-block-title, .callout-label, .fblock-title,
+      table.dt th, details.more summary { font-size: 11px; }
+      .regime-eyebrow, .regime-date, .stat-note, .tf-pill .tf-name, .tf-tag,
+      .tf-note-text { font-size: 11.5px; }
+      figure.cone { padding: 10px 6px; }
+      figure.cone .cone-wide { display: none; }
+      figure.cone .cone-compact { display: block; }
+      figure.cone .cone-compact svg { max-width: 440px; }
+      /* The archive as two lines per report: a table as wide as a desktop's had to be
+         dragged sideways, with the date and state out of sight. */
+      /* Six labels wrapped four-and-two, leaving a stray pair on the second line:
+         three equal columns keep the rows even whatever the number of symbols. */
+      .filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+                 min-height: 0; padding-block: 12px; }
+      .filters label { text-align: center; }
+      .table-head { display: none; }
+      .archive-list { min-width: 0; }
+      .archive-row { grid-template-columns: auto auto minmax(0, 1fr) auto;
+                     grid-template-areas: "symbol tf state arrow"
+                                          "date date date arrow";
+                     gap: 6px 12px; min-height: 0; padding: 14px 4px; }
+      .archive-row > .symbol { grid-area: symbol; }
+      .archive-row > span.mono { grid-area: tf; }
+      .archive-row > time { grid-area: date; justify-self: start; color: var(--muted); }
+      .archive-row > .state { grid-area: state; justify-self: end; }
+      .archive-row > .arrow { grid-area: arrow; }
+    }
+
+  </style>
+  <!-- Cloudflare Web Analytics - cookieless, no consent banner required -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon='{"token": "23ffa219aca54e0b9a7b6b1bfd9d00a2"}'></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="wordmark" href="index-en.html">METRIC <span>RISK</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="index-en.html">Home</a>
+        <a href="calibration-en.html">Calibration record</a>
+        
+        <a href="disclaimer-en.html">Disclaimer</a>
+        <a href="docs-en.html">Documentation</a>
+        <a class="lang" href="faq.html" hreflang="ar" lang="ar">العربية</a>
+      </nav>
+    </header>
+
+    <div class="signal-strip">
+      <span class="signal-dot" aria-hidden="true"></span>
+      <p>Educational content only — not a trade recommendation. Financial risk is real; manage your capital wisely.</p>
+      <span class="strip-code">PUBLIC RECORD / METRIC RISK</span>
+    </div>
+
+    <main>
+  <article class="page">
+    <h1>Questions and answers</h1>
+    <section class="faq-item">
+      <h2>What is Metric Risk?</h2>
+      <p>A public, dated archive of market-state readings. Each entry records how the market looked on a given day: its state, how large its normal moves are, and the levels that would break the reading. The archive also records how often price crossed the risk boundaries it published.</p>
+    </section>    <section class="faq-item">
+      <h2>Does it predict price or tell me what to trade?</h2>
+      <p>No. It describes and measures; it does not forecast, and nothing on the site is a trade recommendation. It watches. It doesn&#39;t predict. The decision always belongs to the reader.</p>
+    </section>    <section class="faq-item">
+      <h2>What does the market state mean?</h2>
+      <p>It names how price has been behaving over recent bars: uptrend, downtrend, sideways range, or high volatility and chaos. When the recent bars do not fit any of these, the reading says &quot;not clearly classified&quot;. The strength word (weak, moderate, strong) says how clear the pattern is. Every trending reading also names the level at which the reading stops holding.</p>
+    </section>    <section class="faq-item">
+      <h2>What is VaR 95%?</h2>
+      <p>Value at Risk at 95% is a boundary around the normal range of one bar, written as a percentage of price. It is set so that, on an honest model, price crosses it on about 5% of bars. It describes ordinary movement; it is not the worst case and not a loss estimate for any position.</p>
+    </section>    <section class="faq-item">
+      <h2>What is the breach rate, and why is it published?</h2>
+      <p>It is the share of scored readings in which price actually crossed the published boundary. For a 95% boundary the target is about 5%: more would mean the risk was understated, less would mean it was overstated. It is computed point in time, with no look-ahead, and shown next to the number of readings behind it. The calibration record gives the formal test and says when a sample is too small to judge.</p>
+    </section>    <section class="faq-item">
+      <h2>What is the probability cone?</h2>
+      <p>A band around the price that widens with time, drawn for 1, 5, 10 and 20 bars. Each edge is a one-sided 95% bound, so each edge should be crossed on about 1 bar in 20. It describes how uncertainty grows; it is not a forecast of where price will go. Edges that did not hold up in the calibration test are flagged with a triangle.</p>
+    </section>    <section class="faq-item">
+      <h2>What does the confidence score mean?</h2>
+      <p>A score from 0 to 100 built by the engine&#39;s own formula from measurable parts of the reading, such as trend strength, volatility stability, pattern health and data quality. It says how much evidence the reading rests on, and is shown with its rank among that symbol&#39;s own past sessions. It is not the chance that a trade will win. The ◆ marks every figure the engine composes itself; standard indicators such as RSI, ATR and MACD carry no mark.</p>
+    </section>    <section class="faq-item">
+      <h2>Where do the prices come from?</h2>
+      <p>The current EUR/USD readings use the European Central Bank&#39;s euro reference rates: one rate per working day, used here as the daily close, and free on the ECB website. These are reference rates published for information, not traded prices. Every other figure is calculated by the engine from them. The ECB has not reviewed or endorsed the site. Earlier readings on another price source are kept as an archive and are not mixed with the current record.</p>
+    </section>    <section class="faq-item">
+      <h2>Is this financial advice?</h2>
+      <p>No. It is educational content only, not a trade recommendation. Financial risk is real; manage your capital wisely.</p>
+    </section>
+  </article>
+    </main>
+
+    <footer>
+      <div class="footer-inner">
+        <p>Educational content only — not a trade recommendation. Financial risk is real; manage your capital wisely.</p>
+        <p class="mono">METRIC RISK / PUBLIC ARCHIVE</p>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

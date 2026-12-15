@@ -17,6 +17,7 @@ Every page exists in Arabic and English (the English page has the same name with
 - [Home and archive (Arabic)](https://metricrisks.github.io/metric-risk/): the same archive in Arabic
 - [Calibration record (English)](https://metricrisks.github.io/metric-risk/calibration-en.html): published risk boundaries against what price actually did
 - [Documentation (English)](https://metricrisks.github.io/metric-risk/docs-en.html): how the engine works and where each figure comes from
+- [Questions and answers (English)](https://metricrisks.github.io/metric-risk/faq-en.html): what the figures mean, where prices come from, how the engine checks itself
 - [Disclaimer (English)](https://metricrisks.github.io/metric-risk/disclaimer-en.html): educational content only, not a trade recommendation
 
 ## Optional

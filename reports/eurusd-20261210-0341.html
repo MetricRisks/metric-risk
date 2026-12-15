@@ -157,7 +157,7 @@
     .archive-row:hover .arrow, .archive-row:focus-visible .arrow { color: var(--accent); }
     .empty { color: var(--muted); padding: 28px 18px; }
 
-    .notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+    .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
              margin-bottom: 24px; background: var(--line);
              border-block: 1px solid var(--line); }
     .note { min-height: 178px; padding: 28px; background: var(--surface); }
@@ -325,6 +325,12 @@
     details.more[open] summary::before { content: "−"; }
     details.more summary:hover { color: var(--ink); }
     .more-body { padding-bottom: 14px; }
+    .read-term { color: var(--ink); font-weight: 500; }
+    .faq-item { margin: 0 0 28px; max-width: 72ch; }
+    .faq-item:first-of-type { margin-top: 32px; }
+    .faq-item h2 { margin: 0 0 8px; font-family: var(--display); font-size: 1.15rem;
+                   font-weight: 500; letter-spacing: normal; color: var(--ink); }
+    .faq-item p { margin: 0; color: var(--muted); font-size: .95rem; line-height: 1.8; }
     .context-head { display: flex; align-items: baseline; justify-content: space-between;
                     gap: 12px; margin-bottom: 16px; }
     .context-head .section-title { margin: 0; }
@@ -406,6 +412,9 @@
     .callout p { font-size: 15px; line-height: 1.8; }
     /* Section names are Arabic now: right to left, the body face, no letter-spacing. */
     .more-toggle { font-family: var(--body); font-size: 13px; }
+    .faq-item h2 { font-family: var(--body); font-size: 18px; font-weight: 500; }
+    .faq-item p { font-size: 16px; line-height: 1.9; }
+    .read-term { font-weight: 600; }
     .section-title, .data-block-title, .callout-label, details.more summary {
       font-family: var(--body); direction: rtl; letter-spacing: normal;
       text-transform: none; }
@@ -532,6 +541,10 @@
       <section class="section">
     <h2 class="section-title">منذ التقرير السابق</h2>
     <p class="disc">المرجع: تقرير قرأ إغلاق ⁦2026-12-08⁩ (أمس)</p><p class="disc">لا تغيّر جوهرياً عن ذلك التقرير</p>
+  </section>
+      <section class="section">
+    <h2 class="section-title">كيف تقرأ هذا التقرير</h2>
+    <p class="disc"><span class="read-term">حالة السوق.</span> وصف لكيفية حركة السعر في الشموع الأخيرة: اتجاه صاعد، أو اتجاه هابط، أو نطاق عرضي، أو تقلب عالٍ. وقوتها (ضعيفة أو معتدلة أو قوية) تقول إلى أي درجة هي واضحة. هي وصف لما حدث، وليست توقعًا.</p><p class="disc"><span class="read-term">VaR 95%.</span> حدّ حول النطاق المعتاد لشمعة واحدة، موضوع بحيث يتجاوزه السعر في نحو شمعة من كل عشرين. هو مقياس لمدى ما يتحركه السوق عادة، وليس تقديرًا لخسارة أي صفقة.</p><p class="disc"><span class="read-term">معدل الخرق.</span> كم مرة تجاوز السعر فعلًا هذا الحدّ في القراءات السابقة المقيَّمة. معدل قريب من 5% يعني أن الحدّ وصف المخاطرة بصدق. وسجل المعايرة يعرض الاختبار كاملًا.</p><p class="disc"><span class="read-term">الثقة ◆.</span> درجة يبنيها هذا المحرك بمعادلته من أجزاء قابلة للقياس في القراءة. تقول كم من الأدلة تستند إليها القراءة، لا كم هو احتمال نجاح صفقة. والعلامة ◆ تُوضع على كل رقم يركّبه المحرك بنفسه.</p>
   </section>
       <section class="section">
     <h2 class="section-title">الإفصاحات</h2>
