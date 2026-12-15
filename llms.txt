@@ -1,0 +1,24 @@
+# Metric Risk
+
+> A public, dated archive of daily market-state readings for EUR/USD, with the risk boundaries it published and a record of how often price actually crossed them. It describes the market and measures its own calibration. It does not forecast, and nothing on it is a trade recommendation. It watches. It doesn't predict.
+
+Every page exists in Arabic and English (the English page has the same name with -en before .html). Current EUR/USD readings use the European Central Bank euro reference rates, a once-a-day reference rate, not a live quote. Earlier gold and silver entries are kept as archive.
+
+## What a report contains
+
+- Market state (uptrend, downtrend, sideways range) with its strength, and the level that would invalidate the reading
+- Value at Risk (95%) per bar, volatility, and a confidence score
+- A probability cone: a band that widens with time, a description of uncertainty and not a price forecast
+- The VaR breach rate: how often past readings were crossed, set against the 5% a 95% boundary should show
+
+## Main pages
+
+- [Home and archive (English)](https://metricrisks.github.io/metric-risk/index-en.html): every published reading, newest first, filterable by symbol
+- [Home and archive (Arabic)](https://metricrisks.github.io/metric-risk/): the same archive in Arabic
+- [Calibration record (English)](https://metricrisks.github.io/metric-risk/calibration-en.html): published risk boundaries against what price actually did
+- [Documentation (English)](https://metricrisks.github.io/metric-risk/docs-en.html): how the engine works and where each figure comes from
+- [Disclaimer (English)](https://metricrisks.github.io/metric-risk/disclaimer-en.html): educational content only, not a trade recommendation
+
+## Optional
+
+- [Sitemap](https://metricrisks.github.io/metric-risk/sitemap.xml): every public page with its Arabic and English twin
