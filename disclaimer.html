@@ -243,9 +243,9 @@
     .regime-price { font-family: var(--display); font-size: clamp(28px, 5vw, 44px);
                     font-weight: 600; letter-spacing: -.02em; color: var(--ink);
                     font-variant-numeric: tabular-nums; }
-    .regime-change { font-family: var(--mono); font-size: 12px; margin-top: 4px; }
-    .regime-change.pos { color: var(--up); }
-    .regime-change.neg { color: var(--down); }
+    /* The day's move is a figure, not a verdict: one neutral colour, the sign says the rest. */
+    .regime-change { font-family: var(--mono); font-size: 12px; margin-top: 4px;
+                     color: var(--muted); }
     .regime-date { font-family: var(--mono); font-size: 10px; color: var(--faint);
                    margin-top: 6px; letter-spacing: .06em; }
     .stats-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -325,8 +325,6 @@
     table.dt .num { font-family: var(--mono); direction: ltr; text-align: right;
                     white-space: nowrap; font-variant-numeric: tabular-nums; }
     table.dt td.num { color: var(--ink); font-weight: 500; }
-    table.dt tr.pos td.num { color: var(--up); }
-    table.dt tr.neg td.num { color: var(--down); }
     table.dt th:last-child, table.dt td:last-child { padding-inline-end: 0; }
     .disc.mono-line { font-family: var(--mono); direction: ltr; font-size: 11px; }
     details.more { border-bottom: 1px solid var(--line); }
