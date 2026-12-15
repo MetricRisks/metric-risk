@@ -34,7 +34,7 @@
     :root {
       color-scheme: dark;
       --bg:         #0c0d0f; --surface: #141618; --surface-hi: #1b1f24;
-      --ink:        #e2e5ea; --muted:   #8892a0; --faint:      #4e5765;
+      --ink:        #e2e5ea; --muted:   #8892a0; --faint:      #78828f;
       --line:       #1e2128; --line-hi: #2e3440;
       --accent:     #f5821f;
       --up:         #00c064; --up-bg:   #001c10;
@@ -215,8 +215,10 @@
     .section { padding-block: 24px; border-bottom: 1px solid var(--line); }
     .section:last-child { border-bottom: none; }
     .section-title { font-family: var(--mono); font-size: 9px; color: var(--accent);
-                     letter-spacing: .14em; text-transform: uppercase; margin-bottom: 16px;
-                     direction: ltr; }
+                     letter-spacing: .14em; text-transform: uppercase; margin: 0 0 16px;
+                     font-weight: 400; line-height: normal; direction: ltr; }
+    /* The symbol is the page's h1; it keeps the look the plain div had. */
+    .page .regime-title { margin: 0; font: inherit; letter-spacing: normal; }
     .regime-band { padding-block: 28px; padding-inline-start: 20px;
                    border-inline-start: 4px solid var(--regime-color, var(--accent));
                    margin-block: 28px 0; display: grid;
