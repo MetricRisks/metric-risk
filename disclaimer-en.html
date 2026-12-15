@@ -355,7 +355,11 @@
       figure.cone .cone-compact svg { max-width: 440px; }
       /* The archive as two lines per report: a table as wide as a desktop's had to be
          dragged sideways, with the date and state out of sight. */
-      .filters { flex-wrap: wrap; padding-block: 12px; }
+      /* Six labels wrapped four-and-two, leaving a stray pair on the second line:
+         three equal columns keep the rows even whatever the number of symbols. */
+      .filters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+                 min-height: 0; padding-block: 12px; }
+      .filters label { text-align: center; }
       .table-head { display: none; }
       .archive-list { min-width: 0; }
       .archive-row { grid-template-columns: auto auto minmax(0, 1fr) auto;
