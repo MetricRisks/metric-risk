@@ -200,7 +200,10 @@
       .site-shell { width: min(100% - 30px, 1180px); }
       .topbar { align-items: flex-start; flex-direction: column; gap: 16px;
                 padding-block: 21px; }
-      .nav { gap: 12px 20px; }
+      .nav { display: grid; grid-template-columns: repeat(3, auto);
+             justify-content: space-between; align-items: center; gap: 12px 16px;
+             width: 100%; }
+      .nav .lang { justify-self: start; }
       .hero { display: block; padding-block: 52px 56px; }
       .hero-note { max-width: 420px; margin-top: 44px; }
       .section-head { align-items: flex-start; flex-direction: column; gap: 13px; }
@@ -321,6 +324,13 @@
     details.more[open] summary::before { content: "−"; }
     details.more summary:hover { color: var(--ink); }
     .more-body { padding-bottom: 14px; }
+    .context-head { display: flex; align-items: baseline; justify-content: space-between;
+                    gap: 12px; margin-bottom: 16px; }
+    .context-head .section-title { margin: 0; }
+    .more-toggle { font-family: var(--mono); font-size: 11px; color: var(--muted);
+                   background: none; border: 1px solid var(--line-hi); padding: 6px 12px;
+                   cursor: pointer; }
+    .more-toggle:hover, .more-toggle:focus-visible { color: var(--ink); border-color: var(--muted); }
     figure.cone .cone-compact { display: none; }
     /* Phone rules for the report. Keep them after the rules they override: placed above
        them they lose, which is what left the report in two cramped columns on a phone. */
@@ -390,6 +400,7 @@
     .fi { font-size: 14px; line-height: 1.7; }
     .callout p { font-size: 15px; line-height: 1.8; }
     /* Section names are Arabic now: right to left, the body face, no letter-spacing. */
+    .more-toggle { font-family: var(--body); font-size: 13px; }
     .section-title, .data-block-title, .callout-label, details.more summary {
       font-family: var(--body); direction: rtl; letter-spacing: normal;
       text-transform: none; }
