@@ -24,6 +24,8 @@
   <meta name="twitter:image" content="https://metricrisks.github.io/metric-risk/og-image.png">
   <meta name="twitter:card" content="summary_large_image">
 <!-- /seo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
 <style>
   @font-face { font-family: "DM Sans"; font-style: normal; font-weight: 400 700;
                font-display: optional; src: url(fonts/dm-sans.woff2) format("woff2"); }
@@ -37,70 +39,33 @@
 
 <style>
   :root {
-    --ground:      #EAEEF0;
-    --surface:     #FFFFFF;
-    --surface-2:   #F4F7F8;
-    --line:        #D2DCDF;
-    --line-soft:   #E3EAEC;
-    --ink:         #12202A;
-    --ink-2:       #38505D;
-    --muted:       #61757F;
-    --accent:      #0F6F5C;
-    --accent-soft: #E2F0EC;
-    --warn:        #8C5A0C;
-    --warn-soft:   #F7EEDD;
-    --alert:       #98303C;
-    --alert-soft:  #F8E7E8;
-    --code-bg:     #EDF2F3;
-    --shadow:      0 1px 2px rgba(18,32,42,.05), 0 8px 24px -18px rgba(18,32,42,.30);
+    color-scheme: dark;
+    --ground:        #0c0d0f;
+    --surface:       #141618;
+    --surface-2:     #1b1f24;
+    --line:          #2e3440;
+    --line-soft:     #1e2128;
+    --ink:           #e2e5ea;
+    --ink-2:         #b9c0ca;
+    --muted:         #8892a0;
+    --accent:        #f5821f;
+    --accent-soft:   #221407;
+    --warn:          #e6b30a;
+    --warn-soft:     #1a1500;
+    --alert:         #e8534a;
+    --alert-soft:    #1e0808;
+    --code-bg:       #1b1f24;
+    --shadow:        none;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --ground:      #0C151B;
-      --surface:     #131F27;
-      --surface-2:   #182630;
-      --line:        #2A3B46;
-      --line-soft:   #1F2E38;
-      --ink:         #DCE6EA;
-      --ink-2:       #AEC1C9;
-      --muted:       #8399A3;
-      --accent:      #4DBFA5;
-      --accent-soft: #12302B;
-      --warn:        #D9A65A;
-      --warn-soft:   #322612;
-      --alert:       #E08A94;
-      --alert-soft:  #351A1E;
-      --code-bg:     #1B2A34;
-      --shadow:      0 1px 2px rgba(0,0,0,.30), 0 8px 24px -18px rgba(0,0,0,.70);
-    }
-  }
 
-  :root[data-theme="dark"] {
-    --ground:      #0C151B;
-    --surface:     #131F27;
-    --surface-2:   #182630;
-    --line:        #2A3B46;
-    --line-soft:   #1F2E38;
-    --ink:         #DCE6EA;
-    --ink-2:       #AEC1C9;
-    --muted:       #8399A3;
-    --accent:      #4DBFA5;
-    --accent-soft: #12302B;
-    --warn:        #D9A65A;
-    --warn-soft:   #322612;
-    --alert:       #E08A94;
-    --alert-soft:  #351A1E;
-    --code-bg:     #1B2A34;
-    --shadow:      0 1px 2px rgba(0,0,0,.30), 0 8px 24px -18px rgba(0,0,0,.70);
-  }
 
   * { box-sizing: border-box; }
 
   body {
     background: var(--ground);
     color: var(--ink);
-    font-family: "DM Sans", ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+    font-family: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
     font-size: 16px;
     line-height: 1.62;
     -webkit-font-smoothing: antialiased;
@@ -132,7 +97,7 @@
   }
 
   h1 {
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Space Grotesk", "Noto Sans Arabic", ui-sans-serif, sans-serif;
     font-weight: 600;
     font-size: clamp(2rem, 1.4rem + 2.4vw, 3.1rem);
     line-height: 1.1;
@@ -266,7 +231,7 @@
   section { scroll-margin-top: 20px; }
 
   h2 {
-    font-family: "Fraunces", Georgia, serif;
+    font-family: "Space Grotesk", "Noto Sans Arabic", ui-sans-serif, sans-serif;
     font-weight: 600;
     font-size: 1.62rem;
     letter-spacing: -.012em;
@@ -414,7 +379,7 @@
   .callout.warn { border-left-color: var(--warn); }
 
   .callout h3 {
-    font-family: "DM Sans", sans-serif;
+    font-family: "Space Grotesk", sans-serif;
     font-size: 1rem;
     font-weight: 600;
     margin: 0;
@@ -517,9 +482,34 @@
   <!-- Cloudflare Web Analytics - cookieless, no consent banner required -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
           data-cf-beacon='{"token": "23ffa219aca54e0b9a7b6b1bfd9d00a2"}'></script>
+<!-- dark-bar -->
+<style>
+  header.site {
+    max-width: 1120px; margin: 0 auto; padding: 22px 24px;
+    display: flex; align-items: center; gap: clamp(14px, 2.5vw, 34px); flex-wrap: wrap;
+    border-bottom: 1px solid var(--line-soft); font-size: .78rem;
+  }
+  header.site a { color: var(--muted); text-decoration: none; }
+  header.site a:hover, header.site a:focus-visible { color: var(--accent); text-decoration: none; }
+  header.site a[aria-current="page"] { color: var(--ink); font-weight: 500; }
+  header.site .wordmark { color: var(--ink); font-family: "DM Mono", ui-monospace, monospace;
+    font-size: .84rem; font-weight: 500; letter-spacing: .13em; direction: ltr;
+    margin-inline-end: auto; white-space: nowrap; }
+  header.site .wordmark span { color: var(--accent); }
+  header.site .lang { margin-inline-start: 0; padding: 7px 10px; border: 1px solid var(--line);
+    color: var(--ink); font-weight: 500; }
+  @media (max-width: 740px) {
+    header.site { display: grid; grid-template-columns: repeat(3, auto);
+      justify-content: space-between; gap: 14px 16px; padding-block: 18px; }
+    header.site .wordmark { grid-column: 1 / -1; }
+    header.site .lang { justify-self: start; }
+  }
+</style>
+<!-- /dark-bar -->
 </head>
 <body>
   <header class="site">
+    <a class="wordmark" href="index-en.html">METRIC <span>RISK</span></a>
     <a href="index-en.html">Home</a>
     <a href="calibration-en.html">Calibration record</a>
     <a href="disclaimer-en.html">Disclaimer</a>
