@@ -1,5 +1,13 @@
 [
   {
+    "File": "reports/eurusd-20261216-0853.html",
+    "Symbol": "EURUSD",
+    "Timeframe": "1D",
+    "GeneratedAt": "2026-12-16T08:53:13.5388326",
+    "Regime": "TRENDING_DOWN",
+    "PriceSource": "ECB"
+  },
+  {
     "File": "reports/eurusd-20261210-0341.html",
     "Symbol": "EURUSD",
     "Timeframe": "1D",
